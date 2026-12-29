@@ -310,7 +310,7 @@ export default function ItemPage() {
     return (
       <PageShell>
         <Button
-          variant="ghost"
+
           size="sm"
           onClick={() => navigate("/admin/items")}
           className="-ml-2 mb-3 h-9 gap-1.5 rounded-full px-3 text-sm"
@@ -342,8 +342,8 @@ export default function ItemPage() {
   const gallery = item.images?.length
     ? item.images
     : item.image_url
-    ? [item.image_url]
-    : [];
+      ? [item.image_url]
+      : [];
 
   return (
     <PageShell>
