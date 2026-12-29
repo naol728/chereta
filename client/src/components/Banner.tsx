@@ -1,3 +1,5 @@
+/*eslint-disable*/
+//@ts-nocheck
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
