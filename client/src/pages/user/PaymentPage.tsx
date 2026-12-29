@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
     Alert,
@@ -42,16 +41,16 @@ import {
     Gift,
 } from "lucide-react";
 
+import { LiquidBackground } from "@/components/LiquidBackground";
+
 // ============================================================
 // TYPES
 // ============================================================
-
 type PaymentOption = "telebirr" | "ticket";
 
 // ============================================================
 // HELPERS
 // ============================================================
-
 const formatDate = (date: string) => {
     return new Intl.DateTimeFormat("en-ET", {
         day: "numeric",
@@ -64,23 +63,24 @@ const formatDate = (date: string) => {
 
 const formatAmount = (amount: number, currency = "ETB") => {
     return (
-        new Intl.NumberFormat("en-ET", {
-            maximumFractionDigits: 2,
-        }).format(amount) + ` ${currency}`
+        new Intl.NumberFormat("en-ET", { maximumFractionDigits: 2 }).format(
+            amount
+        ) + ` ${currency}`
     );
 };
 
+// Glass-tinted status badges
 const getStatusColor = (status: string) => {
     switch (status) {
         case "awaiting_payment":
-            return "bg-yellow-500/10 text-yellow-600 border-yellow-500/20";
+            return "border-amber-500/30 bg-amber-500/15 text-amber-700 backdrop-blur-md dark:border-amber-400/30 dark:bg-amber-400/15 dark:text-amber-300";
         case "verifying":
         case "submitted":
-            return "bg-blue-500/10 text-blue-600 border-blue-500/20";
+            return "border-blue-500/30 bg-blue-500/15 text-blue-700 backdrop-blur-md dark:border-blue-400/30 dark:bg-blue-400/15 dark:text-blue-300";
         case "paid":
-            return "bg-green-500/10 text-green-600 border-green-500/20";
+            return "border-emerald-500/30 bg-emerald-500/15 text-emerald-700 backdrop-blur-md dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300";
         default:
-            return "bg-muted text-muted-foreground border-border";
+            return "glass-chip text-foreground/75";
     }
 };
 
@@ -89,112 +89,116 @@ const formatStatusLabel = (status: string) => {
 };
 
 // ============================================================
-// SKELETON LOADER
+// SKELETON (glass)
 // ============================================================
-
 function PaymentPageSkeleton() {
     return (
-        <div className="relative w-full bg-background pb-24">
-            <div className="mx-auto max-w-lg">
+        <div className="relative isolate w-full pb-24">
+            {/* Local LiquidBackground so the skeleton has the same
+                dark/light backdrop as the real page. */}
+            <LiquidBackground />
 
-                {/* HEADER SKELETON */}
-                <header className="sticky top-0 z-20 flex flex-col border-b border-border/50 bg-background/95 backdrop-blur-md">
+            <div className="mx-auto max-w-lg">
+                {/* Sticky header skeleton */}
+                <header className="glass-surface glass-rim sticky top-2 z-20 mx-4 flex flex-col rounded-2xl">
                     <div className="flex items-center justify-between gap-3 px-4 py-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                            <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
+                        <div className="flex min-w-0 items-center gap-3">
+                            <Skeleton className="h-8 w-8 shrink-0 rounded-full bg-muted/40" />
                             <div className="space-y-1.5">
-                                <Skeleton className="h-3.5 w-28" />
-                                <Skeleton className="h-2.5 w-16" />
+                                <Skeleton className="h-3.5 w-28 bg-muted/40" />
+                                <Skeleton className="h-2.5 w-16 bg-muted/35" />
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
-                            <Skeleton className="h-5 w-20 rounded-full" />
-                            <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
+                            <Skeleton className="h-5 w-20 rounded-full bg-muted/40" />
+                            <Skeleton className="h-8 w-8 shrink-0 rounded-full bg-muted/40" />
                         </div>
                     </div>
-                    <Skeleton className="h-6 w-full rounded-none" />
+                    <Skeleton className="h-6 w-full rounded-none bg-muted/35" />
                 </header>
 
                 <main className="space-y-4 p-4">
-
-                    {/* AUCTION SUMMARY SKELETON */}
-                    <Card className="overflow-hidden border-border shadow-sm">
-                        <div className="flex items-center gap-3 p-3 border-b border-border/50 bg-muted/20">
-                            <Skeleton className="h-16 w-16 shrink-0 rounded-xl" />
-                            <div className="flex flex-col gap-2 flex-1">
-                                <Skeleton className="h-3.5 w-3/4" />
-                                <Skeleton className="h-2.5 w-1/2" />
-                                <Skeleton className="h-3.5 w-2/5" />
+                    {/* Auction summary skeleton */}
+                    <Card className="glass-surface glass-rim relative overflow-hidden rounded-2xl border-0 bg-transparent shadow-none">
+                        <div className="glass-divider h-px w-full" />
+                        <div className="flex items-center gap-3 p-3">
+                            <Skeleton className="h-16 w-16 shrink-0 rounded-xl bg-muted/40" />
+                            <div className="flex flex-1 flex-col gap-2">
+                                <Skeleton className="h-3.5 w-3/4 bg-muted/40" />
+                                <Skeleton className="h-2.5 w-1/2 bg-muted/35" />
+                                <Skeleton className="h-3.5 w-2/5 bg-muted/40" />
                             </div>
                         </div>
+                        <div className="glass-divider h-px w-full" />
                         <div className="flex items-center justify-between p-3">
-                            <Skeleton className="h-3 w-24" />
-                            <Skeleton className="h-3 w-24" />
+                            <Skeleton className="h-3 w-24 bg-muted/35" />
+                            <Skeleton className="h-3 w-24 bg-muted/35" />
                         </div>
                     </Card>
 
-                    {/* PAYMENT METHOD SELECTOR SKELETON */}
+                    {/* Method selector skeleton */}
                     <div className="space-y-3">
                         <div className="space-y-1.5">
-                            <Skeleton className="h-4 w-40" />
-                            <Skeleton className="h-3 w-56" />
+                            <Skeleton className="h-4 w-40 bg-muted/40" />
+                            <Skeleton className="h-3 w-56 bg-muted/35" />
                         </div>
                         <div className="grid grid-cols-2 gap-3">
-                            <Skeleton className="h-28 rounded-xl" />
-                            <Skeleton className="h-28 rounded-xl" />
+                            <Skeleton className="h-28 rounded-xl bg-muted/40" />
+                            <Skeleton className="h-28 rounded-xl bg-muted/40" />
                         </div>
                     </div>
 
-                    <Separator />
+                    <div className="glass-divider h-px w-full" />
 
-                    {/* TELEBIRR SECTION SKELETON */}
+                    {/* Telebirr section skeleton */}
                     <div className="space-y-4">
-                        <Skeleton className="h-4 w-36 px-1" />
-                        <Card className="border-border shadow-none">
-                            <CardContent className="p-4 space-y-4">
+                        <Skeleton className="h-4 w-36 bg-muted/40 px-1" />
+                        <Card className="glass-surface glass-rim relative rounded-2xl border-0 bg-transparent shadow-none">
+                            <CardContent className="space-y-4 p-4">
                                 <div className="flex items-center justify-between">
-                                    <Skeleton className="h-5 w-20 rounded-full" />
-                                    <Skeleton className="h-3 w-28" />
+                                    <Skeleton className="h-5 w-20 rounded-full bg-muted/40" />
+                                    <Skeleton className="h-3 w-28 bg-muted/35" />
                                 </div>
-                                <Skeleton className="h-16 w-full rounded-xl" />
+                                <Skeleton className="h-16 w-full rounded-xl bg-muted/40" />
                                 <div className="space-y-3">
-                                    <div className="flex justify-between items-center border-b border-border/50 pb-2">
+                                    <div className="glass-divider h-px w-full" />
+                                    <div className="flex items-center justify-between pb-2">
                                         <div className="space-y-1.5">
-                                            <Skeleton className="h-2.5 w-20" />
-                                            <Skeleton className="h-3 w-32" />
+                                            <Skeleton className="h-2.5 w-20 bg-muted/35" />
+                                            <Skeleton className="h-3 w-32 bg-muted/40" />
                                         </div>
                                     </div>
-                                    <div className="flex justify-between items-center border-b border-border/50 pb-2">
+                                    <div className="glass-divider h-px w-full" />
+                                    <div className="flex items-center justify-between pb-2">
                                         <div className="space-y-1.5">
-                                            <Skeleton className="h-2.5 w-24" />
-                                            <Skeleton className="h-4 w-36" />
+                                            <Skeleton className="h-2.5 w-24 bg-muted/35" />
+                                            <Skeleton className="h-4 w-36 bg-muted/40" />
                                         </div>
-                                        <Skeleton className="h-8 w-8 rounded-full" />
+                                        <Skeleton className="h-8 w-8 rounded-full bg-muted/40" />
                                     </div>
                                 </div>
                             </CardContent>
                         </Card>
 
-                        {/* TRANSACTION INPUT SKELETON */}
                         <div className="space-y-3">
                             <div className="space-y-1.5">
-                                <Skeleton className="h-4 w-44" />
-                                <Skeleton className="h-3 w-52" />
+                                <Skeleton className="h-4 w-44 bg-muted/40" />
+                                <Skeleton className="h-3 w-52 bg-muted/35" />
                             </div>
-                            <Skeleton className="h-12 w-full rounded-md" />
+                            <Skeleton className="h-12 w-full rounded-md bg-muted/40" />
                         </div>
 
                         <div className="flex items-center justify-center gap-1.5 pt-2">
-                            <Skeleton className="h-3.5 w-3.5 rounded-full" />
-                            <Skeleton className="h-2.5 w-44" />
+                            <Skeleton className="h-3.5 w-3.5 rounded-full bg-muted/40" />
+                            <Skeleton className="h-2.5 w-44 bg-muted/35" />
                         </div>
                     </div>
                 </main>
 
-                {/* STICKY SUBMIT BUTTON SKELETON */}
-                <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border/50 bg-background/95 p-3 backdrop-blur-md">
+                {/* Sticky submit skeleton */}
+                <div className="fixed inset-x-0 bottom-0 z-30 p-3">
                     <div className="mx-auto max-w-lg">
-                        <Skeleton className="h-11 w-full rounded-xl" />
+                        <Skeleton className="glass-surface glass-rim h-11 w-full rounded-2xl bg-muted/40" />
                     </div>
                 </div>
             </div>
@@ -205,37 +209,20 @@ function PaymentPageSkeleton() {
 // ============================================================
 // MAIN COMPONENT
 // ============================================================
-
 export default function PaymentPage() {
     const { t } = useTranslation();
     const { orderId } = useParams<{ orderId: string }>();
     const navigate = useNavigate();
 
-    // ============================================================
-    // STATE
-    // ============================================================
-
     const [paymentOption, setPaymentOption] =
         useState<PaymentOption>("telebirr");
-
     const [transactionId, setTransactionId] = useState("");
     const [ticketCode, setTicketCode] = useState("");
-
     const [timeLeft, setTimeLeft] = useState<number>(0);
-
-    // NEW: minimum 2-second loading gate
     const [minLoadingDone, setMinLoadingDone] = useState(false);
 
-    // ============================================================
-    // FETCH PAYMENT ORDER
-    // ============================================================
-
-    const {
-        data,
-        isLoading,
-        isError,
-        refetch,
-    } = useQuery({
+    // ── FETCH ──
+    const { data, isLoading, isError, refetch } = useQuery({
         queryKey: ["pending-payment-order", orderId],
         queryFn: () => getPendingPaymentOrder({ id: orderId }),
         enabled: Boolean(orderId),
@@ -246,67 +233,43 @@ export default function PaymentPage() {
     const auction = order?.auction;
     const item = auction?.item;
     const paymentMethod = order?.payment_method;
-
-    const amountToPay =
-        auction?.participation_fee || order?.bid_amount;
-
+    const amountToPay = auction?.participation_fee || order?.bid_amount;
     const currency = order?.currency || "ETB";
-
-    // Expiration applies to the payment option, not the ticket option.
     const isPaymentExpired =
         timeLeft <= 0 && order?.status === "awaiting_payment";
 
-    // ============================================================
-    // MINIMUM 2-SECOND LOADING GATE
-    // ============================================================
-
+    // ── min loading gate ──
     useEffect(() => {
         const timer = setTimeout(() => setMinLoadingDone(true), 2000);
         return () => clearTimeout(timer);
     }, []);
 
-    // ============================================================
-    // COUNTDOWN TIMER
-    // ============================================================
-
+    // ── countdown ──
     useEffect(() => {
         if (!order?.expires_at) return;
-
         const calculateTimeLeft = () => {
             const difference =
                 new Date(order.expires_at).getTime() - Date.now();
-
             return Math.max(0, Math.floor(difference / 1000));
         };
-
         setTimeLeft(calculateTimeLeft());
-
         const timer = setInterval(() => {
             const remaining = calculateTimeLeft();
-
             setTimeLeft(remaining);
-
-            if (remaining <= 0) {
-                clearInterval(timer);
-            }
+            if (remaining <= 0) clearInterval(timer);
         }, 1000);
-
         return () => clearInterval(timer);
     }, [order?.expires_at]);
 
     const formatCountdown = (seconds: number) => {
         const m = Math.floor(seconds / 60);
         const s = seconds % 60;
-
         return `${m.toString().padStart(2, "0")}:${s
             .toString()
             .padStart(2, "0")}`;
     };
 
-    // ============================================================
-    // PAYMENT SUBMISSION MUTATION
-    // ============================================================
-
+    // ── mutations ──
     const submitMutation = useMutation({
         mutationFn: () => {
             if (paymentOption === "ticket") {
@@ -316,79 +279,54 @@ export default function PaymentPage() {
                     bid_amount: Number(order?.bid_amount),
                 });
             }
-
             return submitPaymentTransaction({
                 id: orderId,
-                transaction_reference: transactionId
-                    .trim()
-                    .toUpperCase(),
+                transaction_reference: transactionId.trim().toUpperCase(),
             });
         },
-
         onSuccess: (response) => {
             toast.success(
                 response?.message ||
                 (paymentOption === "ticket"
                     ? t("payment.ticketBidSuccess")
-                    : t("payment.paymentBidSuccess")),
+                    : t("payment.paymentBidSuccess"))
             );
-
             window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(
-                "success",
+                "success"
             );
-
-            setTimeout(() => {
-                navigate("/my-bids");
-            }, 2000);
+            setTimeout(() => navigate("/my-bids"), 2000);
         },
-
         onError: (error: any) => {
             const message =
                 error?.response?.data?.message ||
                 error?.message ||
                 t("payment.failedToSubmit");
-
             toast.error(message);
-
             window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(
-                "error",
+                "error"
             );
         },
     });
-
-    // ============================================================
-    // DELETE PAYMENT ORDER
-    // ============================================================
 
     const deleteMutation = useMutation({
         mutationFn: () => deletePaymentOrder({ id: orderId }),
-
         onSuccess: () => {
             toast.success(t("payment.orderDeletedSuccess"));
-
             window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(
-                "success",
+                "success"
             );
-
             refetch();
             navigate(-1);
         },
-
         onError: (error: any) => {
             toast.error(
-                error?.response?.data?.message ||
-                t("payment.failedToDelete"),
+                error?.response?.data?.message || t("payment.failedToDelete")
             );
-
             window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(
-                "error",
+                "error"
             );
         },
     });
-
-    // ============================================================
-    // HANDLERS
-    // ============================================================
 
     const handleCopy = async (text: string) => {
         try {
@@ -405,21 +343,17 @@ export default function PaymentPage() {
                 toast.error(t("payment.expiredError"));
                 return;
             }
-
             if (!/^[A-Z0-9]{8,20}$/.test(transactionId.trim().toUpperCase())) {
                 toast.error(t("payment.invalidTransactionId"));
                 return;
             }
         }
-
         if (paymentOption === "ticket") {
             const normalizedTicket = ticketCode.trim().toUpperCase();
-
             if (!/^(CH|EB)-[A-Z0-9]{8}$/.test(normalizedTicket)) {
                 toast.error(t("payment.invalidTicketCode"));
                 return;
             }
-
             if (
                 !Number.isFinite(Number(order?.bid_amount)) ||
                 Number(order?.bid_amount) < 1
@@ -428,7 +362,6 @@ export default function PaymentPage() {
                 return;
             }
         }
-
         submitMutation.mutate();
     };
 
@@ -438,34 +371,26 @@ export default function PaymentPage() {
         }
     };
 
-    // ============================================================
-    // LOADING STATE — waits for BOTH the query AND 2 seconds
-    // ============================================================
-
+    // ── loading ──
     if (!minLoadingDone || isLoading) {
         return <PaymentPageSkeleton />;
     }
 
-    // ============================================================
-    // ERROR STATE
-    // ============================================================
-
+    // ── error ──
     if (isError || !order || !item || !auction) {
         return (
-            <div className="w-full bg-background px-4 py-12 flex flex-col items-center text-center">
-                <AlertCircle className="h-10 w-10 text-destructive mb-3" />
-
+            <div className="relative isolate flex w-full flex-col items-center px-4 py-12 text-center">
+                <LiquidBackground />
+                <AlertCircle className="mb-3 h-10 w-10 text-destructive" />
                 <h2 className="text-lg font-bold">
                     {t("payment.invalidPaymentOrder")}
                 </h2>
-
-                <p className="text-sm text-muted-foreground mt-1">
+                <p className="mt-1 text-sm text-muted-foreground">
                     {t("payment.invalidPaymentOrderDescription")}
                 </p>
-
                 <Button
-                    variant="outline"
-                    className="mt-6"
+                    variant="ghost"
+                    className="glass-card mt-6 rounded-xl"
                     onClick={() => navigate(-1)}
                 >
                     {t("payment.goBack")}
@@ -477,20 +402,22 @@ export default function PaymentPage() {
     // ============================================================
     // MAIN UI
     // ============================================================
-
     return (
-        <div className="relative w-full bg-background pb-24 overscroll-y-contain">
+        <div className="relative isolate w-full overscroll-y-contain pb-24">
+            {/* Local LiquidBackground — same component as MainLayout,
+                so the dark/light backdrop + emerald/teal glows render
+                behind the glass surfaces on this route too. */}
+            <LiquidBackground />
+
             <div className="mx-auto max-w-lg">
-
-                {/* HEADER */}
-                <header className="sticky top-0 z-20 flex flex-col border-b border-border/50 bg-background/95 backdrop-blur-md">
+                {/* ── STICKY HEADER ── */}
+                <header className="glass-surface glass-rim sticky top-2 z-20 mx-4 flex flex-col rounded-2xl">
                     <div className="flex items-center justify-between gap-3 px-4 py-3">
-
-                        <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex min-w-0 items-center gap-3">
                             <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 shrink-0 rounded-full"
+                                className="h-8 w-8 shrink-0 rounded-full hover:bg-[var(--lq-chip-hover)]"
                                 onClick={() => navigate(-1)}
                             >
                                 <ArrowLeft className="h-4 w-4" />
@@ -500,7 +427,6 @@ export default function PaymentPage() {
                                 <h1 className="text-sm font-bold">
                                     {t("payment.completePayment")}
                                 </h1>
-
                                 <p className="text-[10px] text-muted-foreground">
                                     {t("payment.stepOf", { step: 2, total: 2 })}
                                 </p>
@@ -508,19 +434,21 @@ export default function PaymentPage() {
                         </div>
 
                         <div className="flex items-center gap-2">
+                            {/* Status badge — glass tinted */}
                             <Badge
                                 variant="outline"
-                                className={`text-[9px] font-bold px-2 py-0.5 ${getStatusColor(
-                                    order.status,
+                                className={`px-2 py-0.5 text-[9px] font-bold ${getStatusColor(
+                                    order.status
                                 )}`}
                             >
                                 {formatStatusLabel(order.status)}
                             </Badge>
 
+                            {/* Delete — glass red chip */}
                             <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 shrink-0 rounded-full text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                className="h-8 w-8 shrink-0 rounded-full border border-destructive/30 bg-destructive/15 text-destructive backdrop-blur-md hover:bg-destructive/25 hover:text-destructive dark:border-destructive/40 dark:bg-destructive/20"
                                 onClick={handleDelete}
                                 disabled={
                                     deleteMutation.isPending ||
@@ -537,21 +465,19 @@ export default function PaymentPage() {
                         </div>
                     </div>
 
-                    {/* COUNTDOWN */}
+                    {/* Countdown ribbon — glass tinted */}
                     {paymentOption === "telebirr" && (
                         <>
                             {!isPaymentExpired ? (
-                                <div className="bg-primary/10 px-4 py-1.5 flex items-center justify-center gap-2 text-primary text-[11px] font-semibold border-t border-primary/10">
+                                <div className="flex items-center justify-center gap-2 rounded-b-2xl border-t border-[var(--lq-divider)] bg-emerald-500/15 px-4 py-1.5 text-[11px] font-semibold text-emerald-700 backdrop-blur-md dark:text-emerald-300">
                                     <Timer className="h-3.5 w-3.5" />
-
                                     <span>{t("payment.timeRemainingToPay")}</span>
-
-                                    <span className="font-bold tabular-nums tracking-wider text-xs">
+                                    <span className="text-xs font-bold tabular-nums tracking-wider">
                                         {formatCountdown(timeLeft)}
                                     </span>
                                 </div>
                             ) : (
-                                <div className="bg-destructive/10 px-4 py-1.5 flex items-center justify-center gap-2 text-destructive text-[11px] font-semibold border-t border-destructive/10">
+                                <div className="flex items-center justify-center gap-2 rounded-b-2xl border-t border-[var(--lq-divider)] bg-destructive/15 px-4 py-1.5 text-[11px] font-semibold text-destructive backdrop-blur-md">
                                     <Hourglass className="h-3.5 w-3.5" />
                                     <span>{t("payment.orderExpired")}</span>
                                 </div>
@@ -560,7 +486,7 @@ export default function PaymentPage() {
                     )}
 
                     {paymentOption === "ticket" && (
-                        <div className="bg-green-500/10 px-4 py-1.5 flex items-center justify-center gap-2 text-green-600 text-[11px] font-semibold border-t border-green-500/10">
+                        <div className="flex items-center justify-center gap-2 rounded-b-2xl border-t border-[var(--lq-divider)] bg-emerald-500/15 px-4 py-1.5 text-[11px] font-semibold text-emerald-700 backdrop-blur-md dark:text-emerald-300">
                             <Gift className="h-3.5 w-3.5" />
                             <span>{t("payment.ticketFreeBidMessage")}</span>
                         </div>
@@ -568,66 +494,59 @@ export default function PaymentPage() {
                 </header>
 
                 <main className="space-y-4 p-4">
-
-                    {/* EXPIRED ALERT */}
+                    {/* ── EXPIRED ALERT ── */}
                     {paymentOption === "telebirr" && isPaymentExpired && (
                         <Alert
                             variant="destructive"
-                            className="rounded-xl border-destructive/30 bg-destructive/5"
+                            className="glass-surface glass-rim relative rounded-xl border-0 bg-transparent"
                         >
-                            <AlertCircle className="h-4 w-4" />
-
+                            <AlertCircle className="h-4 w-4 text-destructive" />
                             <AlertTitle className="text-sm font-bold">
                                 {t("payment.paymentExpired")}
                             </AlertTitle>
-
                             <AlertDescription className="text-xs">
                                 {t("payment.paymentExpiredMessage")}
                             </AlertDescription>
                         </Alert>
                     )}
 
-                    {/* AUCTION SUMMARY */}
-                    <Card className="overflow-hidden border-border shadow-sm">
-                        <div className="flex items-center gap-3 p-3 border-b border-border/50 bg-muted/20">
-                            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
+                    {/* ── AUCTION SUMMARY ── */}
+                    <Card className="glass-surface glass-rim relative overflow-hidden rounded-2xl border-0 bg-transparent shadow-none">
+                        <div className="flex items-center gap-3 p-3">
+                            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--lq-chip-border)] bg-muted/60 backdrop-blur-md">
                                 <img
                                     src={item.image_url || item.images?.[0]}
                                     alt={item.title}
                                     className="h-full w-full object-cover"
                                 />
                             </div>
-
-                            <div className="flex flex-col min-w-0">
-                                <h2 className="text-sm font-bold truncate">
+                            <div className="flex min-w-0 flex-col">
+                                <h2 className="truncate text-sm font-bold">
                                     {item.title}
                                 </h2>
-
-                                <p className="text-[11px] text-muted-foreground capitalize">
+                                <p className="text-[11px] capitalize text-muted-foreground">
                                     {item.category} • {item.condition}
                                 </p>
-
-                                <p className="text-sm font-extrabold text-primary mt-1">
+                                <p className="mt-1 text-sm font-extrabold text-primary">
                                     {t("payment.yourBid")}{" "}
                                     {formatAmount(order.bid_amount, currency)}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between p-3 text-[11px] text-muted-foreground bg-card">
+                        <div className="glass-divider h-px w-full" />
+
+                        <div className="flex items-center justify-between p-3 text-[11px] text-muted-foreground">
                             <div className="flex items-center gap-1.5">
                                 <Users className="h-3.5 w-3.5" />
-
                                 <span>
                                     {t("payment.totalBidsCount", {
                                         count: auction.total_bids,
                                     })}
                                 </span>
                             </div>
-
                             <div className="flex items-center gap-1.5">
                                 <Clock className="h-3.5 w-3.5" />
-
                                 <span>
                                     {t("payment.endsLabel", {
                                         date: formatDate(auction.ends_at),
@@ -637,51 +556,43 @@ export default function PaymentPage() {
                         </div>
                     </Card>
 
-                    {/* ================================================== */}
-                    {/* PAYMENT OPTION SELECTOR */}
-                    {/* ================================================== */}
-
+                    {/* ── PAYMENT METHOD SELECTOR ── */}
                     <div className="space-y-3">
                         <div>
                             <h3 className="text-sm font-bold">
                                 {t("payment.choosePaymentMethod")}
                             </h3>
-
-                            <p className="text-[11px] text-muted-foreground mt-1">
+                            <p className="mt-1 text-[11px] text-muted-foreground">
                                 {t("payment.choosePaymentMethodDescription")}
                             </p>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3">
-
                             {/* TELEBIRR OPTION */}
                             <button
                                 type="button"
                                 onClick={() => setPaymentOption("telebirr")}
                                 disabled={submitMutation.isPending}
-                                className={`relative rounded-xl border p-3 text-left transition-all ${paymentOption === "telebirr"
-                                    ? "border-primary bg-primary/10 ring-1 ring-primary"
-                                    : "border-border bg-card hover:bg-muted/50"
+                                className={`relative rounded-2xl border p-3 text-left transition-all ${paymentOption === "telebirr"
+                                        ? "glass-surface glass-rim border-0 ring-1 ring-primary/60"
+                                        : "glass-card glass-rim border-0 hover:bg-[var(--lq-chip-hover)]"
                                     }`}
                             >
                                 <div className="flex items-center justify-between">
                                     <CreditCard
                                         className={`h-5 w-5 ${paymentOption === "telebirr"
-                                            ? "text-primary"
-                                            : "text-muted-foreground"
+                                                ? "text-primary"
+                                                : "text-muted-foreground"
                                             }`}
                                     />
-
                                     {paymentOption === "telebirr" && (
                                         <CheckCircle2 className="h-4 w-4 text-primary" />
                                     )}
                                 </div>
-
-                                <p className="text-xs font-bold mt-3">
+                                <p className="mt-3 text-xs font-bold">
                                     {t("payment.payWithTelebirr")}
                                 </p>
-
-                                <p className="text-[10px] text-muted-foreground mt-1">
+                                <p className="mt-1 text-[10px] text-muted-foreground">
                                     {t("payment.verifyTransaction")}
                                 </p>
                             </button>
@@ -691,109 +602,103 @@ export default function PaymentPage() {
                                 type="button"
                                 onClick={() => setPaymentOption("ticket")}
                                 disabled={submitMutation.isPending}
-                                className={`relative rounded-xl border p-3 text-left transition-all ${paymentOption === "ticket"
-                                    ? "border-green-500 bg-green-500/10 ring-1 ring-green-500"
-                                    : "border-border bg-card hover:bg-muted/50"
+                                className={`relative rounded-2xl border p-3 text-left transition-all ${paymentOption === "ticket"
+                                        ? "glass-surface glass-rim border-0 ring-1 ring-emerald-500/60"
+                                        : "glass-card glass-rim border-0 hover:bg-[var(--lq-chip-hover)]"
                                     }`}
                             >
                                 <div className="flex items-center justify-between">
                                     <Ticket
                                         className={`h-5 w-5 ${paymentOption === "ticket"
-                                            ? "text-green-600"
-                                            : "text-muted-foreground"
+                                                ? "text-emerald-600 dark:text-emerald-400"
+                                                : "text-muted-foreground"
                                             }`}
                                     />
-
                                     {paymentOption === "ticket" && (
-                                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                                        <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                                     )}
                                 </div>
-
-                                <p className="text-xs font-bold mt-3">
+                                <p className="mt-3 text-xs font-bold">
                                     {t("payment.haveTicket")}
                                 </p>
-
-                                <p className="text-[10px] text-muted-foreground mt-1">
+                                <p className="mt-1 text-[10px] text-muted-foreground">
                                     {t("payment.placeOneFreeBid")}
                                 </p>
                             </button>
                         </div>
                     </div>
 
-                    <Separator />
+                    <div className="glass-divider h-px w-full" />
 
-                    {/* ================================================== */}
-                    {/* TELEBIRR PAYMENT SECTION */}
-                    {/* ================================================== */}
-
+                    {/* ── TELEBIRR SECTION ── */}
                     {paymentOption === "telebirr" && (
                         <div className="space-y-4">
-
                             {/* PAYMENT INSTRUCTIONS */}
                             <div className="space-y-2">
-                                <h3 className="text-sm font-bold px-1">
+                                <h3 className="px-1 text-sm font-bold">
                                     {t("payment.paymentInstructions")}
                                 </h3>
 
-                                <Card className="border-primary/20 bg-primary/5 shadow-none">
-                                    <CardContent className="p-4 space-y-4">
-
+                                <Card className="glass-card glass-rim relative rounded-2xl border-0 bg-transparent shadow-none">
+                                    <CardContent className="space-y-4 p-4">
                                         <div className="flex items-center justify-between">
                                             <Badge
                                                 variant="outline"
-                                                className="capitalize text-primary border-primary/20 bg-primary/10"
+                                                className="border-emerald-500/30 bg-emerald-500/15 capitalize text-emerald-700 backdrop-blur-md dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300"
                                             >
                                                 {paymentMethod?.provider}
                                             </Badge>
-
-                                            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                                                 {t("payment.transferExactly")}
                                             </span>
                                         </div>
 
-                                        <div className="rounded-xl bg-background border border-border p-3 flex justify-between items-center">
+                                        {/* Amount box — glass chip */}
+                                        <div className="glass-chip flex items-center justify-between rounded-xl p-3">
                                             <div>
-                                                <p className="text-[10px] text-muted-foreground mb-0.5">
+                                                <p className="mb-0.5 text-[10px] text-muted-foreground">
                                                     {t("payment.amountToPay")}
                                                 </p>
-
                                                 <p className="text-lg font-extrabold text-foreground">
-                                                    {formatAmount(amountToPay, currency)}
+                                                    {formatAmount(
+                                                        amountToPay,
+                                                        currency
+                                                    )}
                                                 </p>
                                             </div>
                                         </div>
 
                                         <div className="space-y-3 pt-1">
-
-                                            <div className="flex justify-between items-center border-b border-border/50 pb-2">
+                                            <div className="flex items-center justify-between pb-2">
                                                 <div>
-                                                    <p className="text-[10px] text-muted-foreground mb-0.5">
+                                                    <p className="mb-0.5 text-[10px] text-muted-foreground">
                                                         {t("payment.accountName")}
                                                     </p>
-
                                                     <p className="text-xs font-semibold">
                                                         {paymentMethod?.account_name}
                                                     </p>
                                                 </div>
                                             </div>
 
-                                            <div className="flex justify-between items-center border-b border-border/50 pb-2">
+                                            <div className="glass-divider h-px w-full" />
+
+                                            <div className="flex items-center justify-between pb-2">
                                                 <div>
-                                                    <p className="text-[10px] text-muted-foreground mb-0.5">
+                                                    <p className="mb-0.5 text-[10px] text-muted-foreground">
                                                         {t("payment.accountNumber")}
                                                     </p>
-
                                                     <p className="text-sm font-bold tracking-wider">
                                                         {paymentMethod?.account_number}
                                                     </p>
                                                 </div>
-
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"
-                                                    className="h-8 w-8 text-primary hover:bg-primary/10"
+                                                    className="h-8 w-8 rounded-lg text-primary hover:bg-[var(--lq-chip-hover)]"
                                                     onClick={() =>
-                                                        handleCopy(paymentMethod?.account_number)
+                                                        handleCopy(
+                                                            paymentMethod?.account_number
+                                                        )
                                                     }
                                                 >
                                                     <Copy className="h-4 w-4" />
@@ -802,7 +707,7 @@ export default function PaymentPage() {
                                         </div>
 
                                         {paymentMethod?.instructions && (
-                                            <p className="text-[10px] text-muted-foreground leading-relaxed bg-muted p-2 rounded-lg">
+                                            <p className="glass-chip rounded-lg p-2 text-[10px] leading-relaxed text-muted-foreground">
                                                 <span className="font-bold text-foreground">
                                                     {t("payment.note")}
                                                 </span>{" "}
@@ -819,7 +724,6 @@ export default function PaymentPage() {
                                     <h3 className="text-sm font-bold">
                                         {t("payment.enterTransactionId")}
                                     </h3>
-
                                     <p className="text-[11px] text-muted-foreground">
                                         {t("payment.transactionIdDescription", {
                                             provider: paymentMethod?.provider,
@@ -828,10 +732,14 @@ export default function PaymentPage() {
                                 </div>
 
                                 <Input
-                                    placeholder={t("payment.transactionIdPlaceholder")}
+                                    placeholder={t(
+                                        "payment.transactionIdPlaceholder"
+                                    )}
                                     value={transactionId}
-                                    onChange={(e) => setTransactionId(e.target.value)}
-                                    className="h-12 text-sm font-medium"
+                                    onChange={(e) =>
+                                        setTransactionId(e.target.value)
+                                    }
+                                    className="glass-input h-12 rounded-xl text-sm font-medium text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
                                     disabled={
                                         paymentOption !== "telebirr" ||
                                         isPaymentExpired ||
@@ -840,58 +748,54 @@ export default function PaymentPage() {
                                 />
                             </div>
 
-                            <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground pt-2">
+                            <div className="flex items-center justify-center gap-1.5 pt-2 text-[10px] text-muted-foreground">
                                 <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                                 {t("payment.paymentVerifiedAutomatically")}
                             </div>
                         </div>
                     )}
 
-                    {/* ================================================== */}
-                    {/* TICKET SECTION */}
-                    {/* ================================================== */}
-
+                    {/* ── TICKET SECTION ── */}
                     {paymentOption === "ticket" && (
                         <div className="space-y-4">
-
-                            <Card className="border-green-500/20 bg-green-500/5 shadow-none">
-                                <CardContent className="p-4 space-y-3">
-
+                            <Card className="glass-card glass-rim relative rounded-2xl border-0 bg-transparent shadow-none">
+                                <CardContent className="space-y-3 p-4">
                                     <div className="flex items-center gap-2">
-                                        <div className="rounded-full bg-green-500/10 p-2">
-                                            <Ticket className="h-5 w-5 text-green-600" />
+                                        <div className="rounded-full border border-emerald-500/30 bg-emerald-500/15 p-2 backdrop-blur-md dark:border-emerald-400/30 dark:bg-emerald-400/15">
+                                            <Ticket className="h-5 w-5 text-emerald-700 dark:text-emerald-300" />
                                         </div>
-
                                         <div>
                                             <h3 className="text-sm font-bold">
                                                 {t("payment.useReferralTicket")}
                                             </h3>
-
                                             <p className="text-[10px] text-muted-foreground">
-                                                {t("payment.ticketOneBidDescription")}
+                                                {t(
+                                                    "payment.ticketOneBidDescription"
+                                                )}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <Separator />
+                                    <div className="glass-divider h-px w-full" />
 
-                                    <div className="rounded-lg bg-background border border-green-500/20 p-3">
-                                        <div className="flex justify-between items-center">
+                                    {/* Fee comparison — glass emerald chip */}
+                                    <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-3 backdrop-blur-md dark:border-emerald-400/25 dark:bg-emerald-400/10">
+                                        <div className="flex items-center justify-between">
                                             <span className="text-xs text-muted-foreground">
                                                 {t("payment.participationFee")}
                                             </span>
-
-                                            <span className="text-xs line-through text-muted-foreground">
-                                                {formatAmount(amountToPay, currency)}
+                                            <span className="text-xs text-muted-foreground line-through">
+                                                {formatAmount(
+                                                    amountToPay,
+                                                    currency
+                                                )}
                                             </span>
                                         </div>
-
-                                        <div className="flex justify-between items-center mt-2">
+                                        <div className="mt-2 flex items-center justify-between">
                                             <span className="text-xs font-semibold">
                                                 {t("payment.amountToPayFree")}
                                             </span>
-
-                                            <span className="text-lg font-extrabold text-green-600">
+                                            <span className="text-lg font-extrabold text-emerald-700 dark:text-emerald-300">
                                                 {t("payment.free")}
                                             </span>
                                         </div>
@@ -903,59 +807,55 @@ export default function PaymentPage() {
                                         </label>
 
                                         <Input
-                                            placeholder={t("payment.ticketCodePlaceholder")}
+                                            placeholder={t(
+                                                "payment.ticketCodePlaceholder"
+                                            )}
                                             value={ticketCode}
                                             onChange={(e) =>
                                                 setTicketCode(
-                                                    e.target.value.toUpperCase(),
+                                                    e.target.value.toUpperCase()
                                                 )
                                             }
                                             maxLength={16}
-                                            className="h-12 text-sm font-bold tracking-wider uppercase"
+                                            className="glass-input h-12 rounded-xl text-sm font-bold uppercase tracking-wider placeholder:text-muted-foreground focus-visible:ring-emerald-500/40"
                                             disabled={
                                                 paymentOption !== "ticket" ||
                                                 submitMutation.isPending
                                             }
                                         />
-
                                         <p className="text-[10px] text-muted-foreground">
                                             {t("payment.ticketCodeDescription")}
                                         </p>
                                     </div>
-
                                 </CardContent>
                             </Card>
 
-                            <Alert className="border-green-500/20 bg-green-500/5">
-                                <ShieldCheck className="h-4 w-4 text-green-600" />
-
+                            <Alert className="glass-card glass-rim relative rounded-xl border-0 bg-transparent">
+                                <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                                 <AlertTitle className="text-xs font-bold">
                                     {t("payment.secureTicketValidation")}
                                 </AlertTitle>
-
                                 <AlertDescription className="text-[11px]">
-                                    {t("payment.secureTicketValidationDescription")}
+                                    {t(
+                                        "payment.secureTicketValidationDescription"
+                                    )}
                                 </AlertDescription>
                             </Alert>
                         </div>
                     )}
-
                 </main>
 
-                {/* ================================================== */}
-                {/* STICKY SUBMIT BUTTON */}
-                {/* ================================================== */}
-
-                <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border/50 bg-background/95 p-3 backdrop-blur-md">
-                    <div className="mx-auto max-w-lg">
-
+                {/* ── STICKY SUBMIT ── */}
+                <div className="fixed inset-x-0 bottom-0 z-30 p-3">
+                    <div className="glass-surface glass-rim relative mx-auto max-w-lg rounded-2xl p-3 backdrop-blur-2xl saturate-150">
                         <Button
-                            className="h-11 w-full rounded-xl text-sm font-bold shadow-md active:scale-[0.98]"
+                            className="h-11 w-full rounded-xl text-sm font-bold shadow-[0_4px_14px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] active:scale-[0.98]"
                             disabled={
                                 submitMutation.isPending ||
                                 deleteMutation.isPending ||
                                 (paymentOption === "telebirr" &&
-                                    (!transactionId.trim() || isPaymentExpired)) ||
+                                    (!transactionId.trim() ||
+                                        isPaymentExpired)) ||
                                 (paymentOption === "ticket" &&
                                     !ticketCode.trim())
                             }
@@ -964,7 +864,6 @@ export default function PaymentPage() {
                             {submitMutation.isPending ? (
                                 <>
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-
                                     {paymentOption === "ticket"
                                         ? t("payment.validatingTicket")
                                         : t("payment.verifying")}
@@ -983,10 +882,8 @@ export default function PaymentPage() {
                                 </>
                             )}
                         </Button>
-
                     </div>
                 </div>
-
             </div>
         </div>
     );

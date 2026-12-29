@@ -17,15 +17,9 @@ export default function NavBar() {
     ];
 
     return (
-        <nav
-            className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/80"
-            style={{
-                paddingBottom: "env(safe-area-inset-bottom)",
-            }}
-        >
-            <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2">
+        <nav className="w-full px-2 py-1.5">
+            <div className="flex h-14 items-center justify-around gap-1">
                 {navItems.map((item) => {
-
                     const isActive = pathname === item.href;
                     const Icon = item.icon;
 
@@ -34,34 +28,39 @@ export default function NavBar() {
                             key={item.id}
                             to={item.href}
                             className={cn(
-                                "group relative flex h-full w-full flex-col items-center justify-center gap-1 transition-colors",
+                                "group relative flex h-full flex-1 flex-col items-center justify-center gap-0.5 rounded-xl transition-all duration-300",
                                 isActive
-                                    ? "text-primary"
-                                    : "text-muted-foreground hover:text-foreground/80"
+                                    ? "text-emerald-400"
+                                    : "text-zinc-400 hover:text-zinc-200 active:scale-95"
                             )}
                             aria-current={isActive ? "page" : undefined}
                         >
+                            {/* Liquid Glass Active Pill */}
                             <div
                                 className={cn(
-                                    "flex h-8 w-16 items-center justify-center rounded-full transition-all duration-300",
+                                    "flex h-8 w-14 items-center justify-center rounded-full transition-all duration-300",
                                     isActive
-                                        ? "bg-primary/10"
-                                        : "bg-transparent group-hover:bg-muted"
+                                        ? "bg-gradient-to-b from-emerald-400/25 to-emerald-500/10 border border-emerald-400/35 shadow-[0_0_16px_rgba(52,211,153,0.28),inset_0_1px_0_rgba(255,255,255,0.3)]"
+                                        : "bg-transparent group-hover:bg-white/[0.06]"
                                 )}
                             >
                                 <Icon
                                     className={cn(
-                                        "size-5 transition-transform",
-                                        isActive ? "scale-110" : "scale-100"
+                                        "size-[19px] transition-transform duration-300",
+                                        isActive
+                                            ? "scale-110 drop-shadow-[0_0_6px_rgba(52,211,153,0.6)]"
+                                            : "scale-100"
                                     )}
-                                    strokeWidth={isActive ? 2.5 : 2}
+                                    strokeWidth={isActive ? 2.4 : 1.9}
                                 />
                             </div>
 
                             <span
                                 className={cn(
-                                    "text-[11px] tracking-tight whitespace-nowrap",
-                                    isActive ? "font-bold" : "font-medium"
+                                    "text-[10px] tracking-tight whitespace-nowrap transition-all",
+                                    isActive
+                                        ? "font-semibold text-emerald-300"
+                                        : "font-medium text-zinc-400"
                                 )}
                             >
                                 {item.label}
