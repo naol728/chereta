@@ -10,7 +10,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ModeToggle } from "./mode-toggle"; // Assuming this exists in your project
+import { ModeToggle } from "./mode-toggle";
 
 const LANGUAGES = [
     { code: "en", label: "English" },
@@ -29,66 +29,77 @@ export default function Header() {
     };
 
     return (
-        // Removed 'sticky top-0 z-50' because it is handled by MainLayout
-        <div className="w-full border-b border-border bg-background/95 text-foreground backdrop-blur supports-[backdrop-filter]:bg-background/80">
-            <div className="flex h-12 items-center justify-between gap-2 px-4 sm:h-14">
-
-                {/* Brand - left */}
+        // Transparent root — the sticky <header> in MainLayout owns the frosted bar.
+        // No bg / border here so LiquidBackground refracts cleanly through.
+        <div className="relative w-full text-foreground">
+            <div className="flex h-13 items-center justify-between gap-2 px-4 sm:h-14">
+                {/* ── Brand ── */}
                 <Link
                     to="/"
-                    className="shrink-0 text-lg font-black tracking-tight sm:text-xl"
+                    className="group shrink-0 text-lg font-black tracking-tight transition-opacity active:opacity-80 sm:text-xl"
                 >
-                    <span className="text-foreground">CHE</span>
-                    <span className="text-primary">RETA</span>
+                    <span className="text-foreground drop-shadow-[0_1px_0_rgba(255,255,255,0.35)] dark:drop-shadow-[0_1px_0_rgba(255,255,255,0.08)]">
+                        CHE
+                    </span>
+                    <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent drop-shadow-[0_1px_0_rgba(255,255,255,0.35)] dark:from-emerald-400 dark:to-teal-300 dark:drop-shadow-[0_1px_0_rgba(255,255,255,0.08)]">
+                        RETA
+                    </span>
                 </Link>
 
-                {/* Actions - right */}
-                <div className="flex items-center gap-1 sm:gap-2">
+                {/* ── Actions ── */}
+                <div className="flex items-center gap-1.5 sm:gap-2">
                     <ModeToggle />
 
-                    {/* Language Selector Dropdown */}
+                    {/* ── Language selector ── */}
                     <DropdownMenu>
-                        <DropdownMenuTrigger >
+                        {/* asChild — our glass Button IS the trigger,
+                            so glass-rim::before sits on the actual
+                            rounded-full element, not a wrapper. */}
+                        <DropdownMenuTrigger>
                             <Button
-                                variant="ghost"
+                                variant="glass"
                                 size="sm"
-                                className="h-8 gap-1.5 rounded-full px-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground sm:h-9 sm:px-3"
+                                className="glass-surface glass-rim relative h-8 gap-1.5 rounded-full px-3 text-xs font-bold uppercase tracking-wide transition-all hover:bg-[var(--lq-chip-hover)] active:scale-95 sm:h-9"
                                 aria-label="Select language"
                             >
-                                <Globe className="size-3.5 sm:size-4" />
-                                <span className="text-xs font-bold uppercase">
-                                    {currentLangCode}
-                                </span>
+                                <Globe className="size-3.5 text-emerald-600 dark:text-emerald-400 sm:size-4" />
+                                <span>{currentLangCode}</span>
                             </Button>
                         </DropdownMenuTrigger>
 
                         <DropdownMenuContent
                             align="end"
                             sideOffset={8}
-                            className="min-w-[150px] rounded-xl border-border bg-popover p-1 text-popover-foreground shadow-md"
+                            className="glass-surface glass-rim relative min-w-[165px] rounded-2xl border-0 p-1.5 backdrop-blur-2xl saturate-150"
                         >
-                            {LANGUAGES.map((lang) => (
-                                <DropdownMenuItem
-                                    key={lang.code}
-                                    onClick={() => changeLanguage(lang.code)}
-                                    className="cursor-pointer gap-2 rounded-md py-2 text-xs focus:bg-accent focus:text-accent-foreground"
-                                >
-                                    {/* Checkmark area */}
-                                    <span className="flex w-4 items-center justify-center">
-                                        {currentLangCode === lang.code && (
-                                            <Check className="size-3.5 text-primary" />
-                                        )}
-                                    </span>
+                            {LANGUAGES.map((lang) => {
+                                const isSelected =
+                                    currentLangCode === lang.code;
 
-                                    <span className="font-bold uppercase">
-                                        {lang.code}
-                                    </span>
+                                return (
+                                    <DropdownMenuItem
+                                        key={lang.code}
+                                        onClick={() =>
+                                            changeLanguage(lang.code)
+                                        }
+                                        className="cursor-pointer gap-2 rounded-xl py-2 text-xs transition-colors focus:bg-emerald-500/15 focus:text-foreground dark:focus:bg-emerald-400/15"
+                                    >
+                                        <span className="flex w-4 items-center justify-center">
+                                            {isSelected && (
+                                                <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                                            )}
+                                        </span>
 
-                                    <span className="text-muted-foreground text-[11px]">
-                                        {lang.label}
-                                    </span>
-                                </DropdownMenuItem>
-                            ))}
+                                        <span className="font-bold uppercase">
+                                            {lang.code}
+                                        </span>
+
+                                        <span className="text-[11px] text-muted-foreground">
+                                            {lang.label}
+                                        </span>
+                                    </DropdownMenuItem>
+                                );
+                            })}
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>

@@ -25,9 +25,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 
 // ============================================================
-// TYPES
+// TYPES (unchanged)
 // ============================================================
-
 type AuctionItem = {
   id: string;
   title: string;
@@ -68,7 +67,6 @@ type AuctionItemsResponse = {
 // ============================================================
 // HELPERS
 // ============================================================
-
 const PAGE_SIZE = 12;
 
 const formatDate = (date: string) => {
@@ -80,15 +78,19 @@ const formatDate = (date: string) => {
 };
 
 const formatAmount = (amount: number, currency = "ETB") => {
-  return new Intl.NumberFormat("en-ET", {
-    maximumFractionDigits: 2,
-  }).format(amount) + ` ${currency}`;
+  return (
+    new Intl.NumberFormat("en-ET", { maximumFractionDigits: 2 }).format(
+      amount
+    ) + ` ${currency}`
+  );
 };
 
+// Glass-friendly condition badges — tinted glass instead of solid fills
 const conditionStyles: Record<AuctionItem["condition"], string> = {
-  new: "bg-primary/10 text-primary border-primary/20",
-  used: "bg-muted text-muted-foreground border-border",
-  refurbished: "bg-blue-500/10 text-blue-600 border-blue-500/20",
+  new: "border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300",
+  used: "border-white/25 bg-white/10 text-foreground/80 dark:border-white/15 dark:bg-white/[0.06] dark:text-foreground/80",
+  refurbished:
+    "border-blue-500/30 bg-blue-500/15 text-blue-700 dark:border-blue-400/30 dark:bg-blue-400/15 dark:text-blue-300",
 };
 
 function getImage(item: AuctionItem) {
@@ -101,7 +103,6 @@ function getTimeRemaining(endTime: string) {
   const minutes = Math.floor((total / 1000 / 60) % 60);
   const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
   const days = Math.floor(total / (1000 * 60 * 60 * 24));
-
   return {
     total,
     days: days > 0 ? days : 0,
@@ -114,7 +115,6 @@ function getTimeRemaining(endTime: string) {
 // ============================================================
 // SUB-COMPONENTS
 // ============================================================
-
 function CountdownTimer({ endsAt }: { endsAt: string }) {
   const { t } = useTranslation();
   const [timeLeft, setTimeLeft] = useState(getTimeRemaining(endsAt));
@@ -123,7 +123,6 @@ function CountdownTimer({ endsAt }: { endsAt: string }) {
     const timer = setInterval(() => {
       setTimeLeft(getTimeRemaining(endsAt));
     }, 1000);
-
     return () => clearInterval(timer);
   }, [endsAt]);
 
@@ -137,25 +136,34 @@ function CountdownTimer({ endsAt }: { endsAt: string }) {
   }
 
   return (
-    <div className="flex items-center justify-center gap-1 rounded-lg bg-primary/5 py-1 text-[10px] font-bold text-primary">
+    // Glass-tinted pill instead of solid bg-primary/5 — sits *in* the card material
+    <div className="flex items-center justify-center gap-1 rounded-lg border border-primary/20 bg-primary/10 py-1 text-[10px] font-bold text-primary backdrop-blur-sm">
       <Clock className="h-3 w-3" />
       <span className="tabular-nums">
         {timeLeft.days > 0 && `${timeLeft.days}d `}
-        {String(timeLeft.hours).padStart(2, '0')}:
-        {String(timeLeft.minutes).padStart(2, '0')}:
-        {String(timeLeft.seconds).padStart(2, '0')}
+        {String(timeLeft.hours).padStart(2, "0")}:
+        {String(timeLeft.minutes).padStart(2, "0")}:
+        {String(timeLeft.seconds).padStart(2, "0")}
       </span>
     </div>
   );
 }
 
-function ProductImage({ item, className = "" }: { item: AuctionItem; className?: string }) {
+function ProductImage({
+  item,
+  className = "",
+}: {
+  item: AuctionItem;
+  className?: string;
+}) {
   const [failed, setFailed] = useState(false);
   const image = getImage(item);
 
   if (!image || failed) {
     return (
-      <div className={`flex items-center justify-center bg-muted text-muted-foreground ${className}`}>
+      <div
+        className={`flex items-center justify-center bg-muted/60 text-muted-foreground ${className}`}
+      >
         <Package className="h-10 w-10 opacity-40" />
       </div>
     );
@@ -172,14 +180,15 @@ function ProductImage({ item, className = "" }: { item: AuctionItem; className?:
   );
 }
 
+// Glass skeleton — matches the translucent card, not an opaque block
 function ProductSkeleton() {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="h-[160px] animate-pulse bg-muted sm:h-[200px]" />
+    <div className="glass-surface glass-rim relative w-full overflow-hidden rounded-2xl">
+      <div className="h-[160px] w-full animate-pulse bg-muted/50 sm:h-[200px]" />
       <div className="space-y-3 p-4">
-        <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
-        <div className="h-3 w-full animate-pulse rounded bg-muted" />
-        <div className="h-10 w-full animate-pulse rounded-xl bg-muted" />
+        <div className="h-4 w-3/4 animate-pulse rounded bg-muted/40" />
+        <div className="h-3 w-full animate-pulse rounded bg-muted/35" />
+        <div className="h-10 w-full animate-pulse rounded-xl bg-muted/40" />
       </div>
     </div>
   );
@@ -188,7 +197,6 @@ function ProductSkeleton() {
 // ============================================================
 // MAIN COMPONENT
 // ============================================================
-
 export default function Bids() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -254,14 +262,20 @@ export default function Bids() {
   };
 
   return (
-    <div ref={topRef} className="w-full bg-background px-4 pb-6 pt-5 text-foreground">
+    // Transparent root — LiquidBackground shows through everywhere
+    <div
+      ref={topRef}
+      className="relative isolate w-full px-4 pb-6 pt-5 text-foreground"
+    >
       <div className="mx-auto w-full max-w-5xl">
-
-        {/* Header */}
+        {/* ── Header ── */}
         <div className="mb-5 flex items-end justify-between gap-3">
           <div className="min-w-0">
             <div className="mb-1.5 flex items-center gap-2">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-destructive" />
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive/60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-destructive" />
+              </span>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-destructive">
                 {t("bidsPage.liveAuction")}
               </p>
@@ -275,19 +289,30 @@ export default function Bids() {
           </div>
 
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
-            className="h-9 w-9 shrink-0 rounded-full border-border bg-card"
+            className="glass-surface glass-rim relative h-9 w-9 shrink-0 rounded-full hover:bg-white/10"
             onClick={() => refetch()}
             disabled={isFetching}
             aria-label={t("bidsPage.refreshAuctions")}
           >
-            <RefreshCw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
+            <RefreshCw
+              className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
+            />
           </Button>
         </div>
 
-        {/* Sticky Search & Categories */}
-        <div className="sticky top-0 z-40 bg-background/95 pb-3 pt-1 backdrop-blur-md">
+        {/* ── Sticky Search & Categories ─────────────────────────────
+            This is the key glass moment: a sticky glass bar that
+            refracts the cards scrolling underneath it. Uses
+            glass-surface + rounded-2xl so it reads as a floating
+            lens, not a flat sticky header. The `-mx-4 px-4` extends
+            it to the viewport edges while keeping the inner content
+            aligned. `top-0` keeps it pinned below the MainLayout
+            header (which is already sticky at top-0; this bar pins
+            under it via the layout's flow — if you want it to pin
+            below the header, change to `top-[52px]` / `top-14`). */}
+        <div className="glass-surface glass-rim sticky top-2 z-40 mb-3 rounded-2xl p-3 backdrop-blur-2xl saturate-150">
           <div className="mb-3 flex items-center gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -295,13 +320,13 @@ export default function Bids() {
                 value={search}
                 onChange={(event) => changeSearch(event.target.value)}
                 placeholder={t("bidsPage.searchPlaceholder")}
-                className="h-11 rounded-xl border-border bg-card pl-9"
+                className="h-11 rounded-xl border-white/20 bg-white/10 pl-9 text-foreground placeholder:text-muted-foreground backdrop-blur-md focus-visible:ring-primary/40 dark:border-white/15 dark:bg-white/[0.06]"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => changeSearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                   aria-label={t("bidsPage.clearSearch")}
                 >
                   <X className="h-4 w-4" />
@@ -310,9 +335,9 @@ export default function Bids() {
             </div>
 
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
-              className="h-11 w-11 shrink-0 rounded-xl border-border bg-card"
+              className="glass-card relative h-11 w-11 shrink-0 rounded-xl hover:bg-white/10"
               onClick={() => {
                 setCategory("All");
                 setSearch("");
@@ -324,15 +349,16 @@ export default function Bids() {
             </Button>
           </div>
 
+          {/* Category pills — glass chips, selected = emerald lens */}
           <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categories.map((value) => (
               <button
                 key={value}
                 type="button"
                 onClick={() => changeCategory(value)}
-                className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${category === value
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:bg-muted"
+                className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${category === value
+                  ? "border-primary/60 bg-primary/90 text-primary-foreground shadow-[0_4px_14px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.35)]"
+                  : "border-white/20 bg-white/10 text-foreground/75 backdrop-blur-md hover:bg-white/20 dark:border-white/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.12]"
                   }`}
               >
                 {value === "All" ? t("bidsPage.all") : value}
@@ -341,17 +367,21 @@ export default function Bids() {
           </div>
         </div>
 
-        {/* List Heading */}
+        {/* ── List heading ── */}
         <div className="mb-3 flex items-center justify-between gap-3 pt-2">
           <div>
-            <h3 className="text-base font-bold">{t("bidsPage.liveAuctions")}</h3>
+            <h3 className="text-base font-bold">
+              {t("bidsPage.liveAuctions")}
+            </h3>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {t("bidsPage.auctionsAvailable", { count: pagination?.total ?? 0 })}
+              {t("bidsPage.auctionsAvailable", {
+                count: pagination?.total ?? 0,
+              })}
             </p>
           </div>
         </div>
 
-        {/* Loading Skeleton Grid */}
+        {/* ── Loading skeletons ── */}
         {isLoading && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
@@ -360,27 +390,31 @@ export default function Bids() {
           </div>
         )}
 
-        {/* Error State */}
+        {/* ── Error state (glass) ── */}
         {isError && !isLoading && (
-          <Card className="rounded-2xl border-destructive/20 bg-card">
+          <Card className="glass-surface glass-rim relative rounded-2xl border-0 bg-transparent">
             <CardContent className="flex flex-col items-center px-5 py-8 text-center">
-              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/15 text-destructive backdrop-blur-md">
                 <RefreshCw className="h-5 w-5" />
               </div>
               <h3 className="font-bold">{t("bidsPage.unableToLoad")}</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 {t("bidsPage.unableToLoadDescription")}
               </p>
-              <Button onClick={() => refetch()} className="mt-4 rounded-xl" size="sm">
+              <Button
+                onClick={() => refetch()}
+                className="mt-4 rounded-xl"
+                size="sm"
+              >
                 {t("bidsPage.tryAgain")}
               </Button>
             </CardContent>
           </Card>
         )}
 
-        {/* Empty State */}
+        {/* ── Empty state (glass) ── */}
         {!isLoading && !isError && auctions.length === 0 && (
-          <Card className="rounded-2xl border-dashed bg-card">
+          <Card className="glass-surface glass-rim relative rounded-2xl border-0 bg-transparent">
             <CardContent className="flex flex-col items-center px-5 py-10 text-center">
               <Package className="mb-3 h-10 w-10 text-muted-foreground/50" />
               <h3 className="font-bold">{t("bidsPage.noAuctionsFound")}</h3>
@@ -388,9 +422,9 @@ export default function Bids() {
                 {t("bidsPage.noAuctionsDescription")}
               </p>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
-                className="mt-4 rounded-xl"
+                className="glass-card mt-4 rounded-xl"
                 onClick={() => {
                   setSearch("");
                   setCategory("All");
@@ -403,7 +437,7 @@ export default function Bids() {
           </Card>
         )}
 
-        {/* Vertical Product Grid */}
+        {/* ── Product grid ── */}
         {!isLoading && !isError && auctions.length > 0 && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {auctions.map((auction) => {
@@ -413,42 +447,43 @@ export default function Bids() {
               return (
                 <Card
                   key={auction.id}
-                  className="group flex flex-col gap-0 overflow-hidden rounded-2xl border-border bg-card py-0 shadow-sm transition-all hover:shadow-md active:scale-[0.99]"
+                  className="glass-surface glass-rim group relative flex flex-col gap-0 overflow-hidden rounded-2xl border-0 bg-transparent py-0 shadow-none transition-transform hover:-translate-y-0.5 active:scale-[0.99]"
                 >
-                  {/* Product Image Area */}
-                  <div className="relative h-[180px] overflow-hidden bg-muted sm:h-[200px]">
+                  {/* Image area */}
+                  <div className="relative h-[180px] overflow-hidden sm:h-[200px]">
                     <ProductImage
                       item={item}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
+                    {/* Bottom fade for badge legibility */}
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 via-black/20 to-transparent" />
 
-                    {/* Category Badge */}
+                    {/* Category badge — glass chip */}
                     {item.category && (
-                      <Badge className="absolute left-3 top-3 rounded-full border border-white/20 bg-background/90 px-3 py-1 text-[10px] font-semibold text-foreground shadow-sm hover:bg-background/90">
+                      <Badge className="absolute left-3 top-3 rounded-full border border-white/25 bg-background/40 px-3 py-1 text-[10px] font-semibold text-foreground shadow-sm backdrop-blur-md hover:bg-background/40">
                         {item.category}
                       </Badge>
                     )}
 
-                    {/* Condition Badge */}
+                    {/* Condition badge — glass chip, tinted by condition */}
                     <Badge
                       variant="outline"
-                      className={`absolute right-3 top-3 rounded-full border px-2.5 py-1 text-[10px] font-semibold shadow-sm ${conditionStyles[item.condition]
+                      className={`absolute right-3 top-3 rounded-full border px-2.5 py-1 text-[10px] font-semibold shadow-sm backdrop-blur-md ${conditionStyles[item.condition]
                         }`}
                     >
                       {t(`bidsPage.condition.${item.condition}`)}
                     </Badge>
 
-                    {/* Live Indicator */}
-                    <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-destructive px-2.5 py-1 text-[10px] font-bold text-destructive-foreground shadow-lg">
+                    {/* Live pill — glass red */}
+                    <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-destructive/80 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg backdrop-blur-md">
                       <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
                       {t("bidsPage.live")}
                     </div>
                   </div>
 
-                  {/* Auction Details */}
-                  <CardContent className="flex flex-1 flex-col p-4">
+                  {/* Card body — sits on the glass surface */}
+                  <CardContent className="relative flex flex-1 flex-col p-4">
                     <h3 className="truncate text-base font-bold tracking-tight text-foreground">
                       {item.title}
                     </h3>
@@ -457,18 +492,21 @@ export default function Bids() {
                       {item.description || t("bidsPage.discoverProduct")}
                     </p>
 
-                    {/* Price & Bids */}
-                    <div className="my-3 flex items-center justify-between border-y border-border/60 py-2.5">
+                    {/* Price / bids — glass divider */}
+                    <div className="my-3 flex items-center justify-between border-y border-white/15 py-2.5 dark:border-white/10">
                       <div className="min-w-0">
                         <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
                           {t("bidsPage.startingBid")}
                         </p>
                         <p className="mt-0.5 text-sm font-bold text-primary">
-                          {formatAmount(auction.starting_bid, auction.currency)}
+                          {formatAmount(
+                            auction.starting_bid,
+                            auction.currency
+                          )}
                         </p>
                       </div>
 
-                      <div className="h-8 w-px bg-border/60" />
+                      <div className="h-8 w-px bg-white/15 dark:bg-white/10" />
 
                       <div className="min-w-0 text-right">
                         <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -480,19 +518,23 @@ export default function Bids() {
                       </div>
                     </div>
 
-                    {/* End Date & Countdown */}
+                    {/* End date + countdown */}
                     <div className="mb-3 space-y-2">
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-muted-foreground">{t("bidsPage.auctionEnds")}</span>
-                        <span className="font-semibold text-foreground">{formatDate(auction.ends_at)}</span>
+                        <span className="text-muted-foreground">
+                          {t("bidsPage.auctionEnds")}
+                        </span>
+                        <span className="font-semibold text-foreground">
+                          {formatDate(auction.ends_at)}
+                        </span>
                       </div>
                       <CountdownTimer endsAt={auction.ends_at} />
                     </div>
 
-                    {/* Action Button */}
+                    {/* CTA — emerald lens */}
                     <div className="mt-auto pt-1">
                       <Button
-                        className="h-10 w-full rounded-xl text-sm font-bold active:scale-[0.98]"
+                        className="h-10 w-full rounded-xl text-sm font-bold shadow-[0_4px_14px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] active:scale-[0.98]"
                         onClick={() => handleViewProduct(auction.id)}
                       >
                         <Gavel className="mr-2 h-4 w-4" />
@@ -507,13 +549,13 @@ export default function Bids() {
           </div>
         )}
 
-        {/* Pagination */}
+        {/* ── Pagination ── */}
         {!isLoading && !isError && pagination && pagination.totalPages > 1 && (
-          <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+          <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4 dark:border-white/10">
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
-              className="rounded-xl border-border bg-card"
+              className="glass-card rounded-xl"
               disabled={!pagination.hasPreviousPage || isFetching}
               onClick={() => {
                 setPage((previous) => Math.max(1, previous - 1));
@@ -532,9 +574,9 @@ export default function Bids() {
             </span>
 
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
-              className="rounded-xl border-border bg-card"
+              className="glass-card rounded-xl"
               disabled={!pagination.hasNextPage || isFetching}
               onClick={() => {
                 setPage((previous) => previous + 1);
