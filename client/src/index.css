@@ -1,0 +1,362 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: Open Sans, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-offset-y: var(--shadow-offset-y);
+  --shadow-offset-x: var(--shadow-offset-x);
+  --shadow-spread: var(--shadow-spread);
+  --shadow-blur: var(--shadow-blur);
+  --shadow-opacity: var(--shadow-opacity);
+  --color-shadow-color: var(--shadow-color);
+  --spacing: var(--spacing);
+  --letter-spacing: var(--letter-spacing);
+
+  /* Liquid Glass Tokens */
+  --lq-radius: 16px;
+  --color-lq-scrim: var(--lq-scrim);
+  --color-lq-danger-text: var(--lq-danger-text);
+  --color-lq-danger: var(--lq-danger);
+  --color-lq-accent: var(--lq-accent);
+  --color-lq-control-rim: var(--lq-control-rim);
+  --color-lq-control: var(--lq-control);
+  --color-lq-highlight: var(--lq-highlight);
+  --lq-shadow: var(--lq-shadow);
+  --color-lq-rim-lo: var(--lq-rim-lo);
+  --color-lq-rim-hi: var(--lq-rim-hi);
+  --color-lq-tint-deep: var(--lq-tint-deep);
+  --color-lq-tint: var(--lq-tint);
+  --color-lq-text-dim: var(--lq-text-dim);
+  --color-lq-text: var(--lq-text);
+}
+
+:root {
+  --background: oklch(0.96 0.008 155);
+  --foreground: oklch(0.18 0.02 155);
+  --card: oklch(1 0 0 / 0.72);
+  --card-foreground: oklch(0.18 0.02 155);
+  --popover: oklch(1 0 0 / 0.85);
+  --popover-foreground: oklch(0.18 0.02 155);
+  --primary: oklch(0.68 0.18 152);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.4889 0.0695 326.5746);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.93 0.01 155 / 0.75);
+  --muted-foreground: oklch(0.42 0.02 155);
+  --accent: oklch(0.92 0.02 155 / 0.8);
+  --accent-foreground: oklch(0.18 0.02 155);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.9851 0 0);
+  --border: oklch(0.2 0.02 155 / 0.12);
+  --input: oklch(0.2 0.02 155 / 0.14);
+  --ring: oklch(0.68 0.18 152);
+
+  --chart-1: oklch(0.5416 0.0774 326.5797);
+  --chart-2: oklch(0.827 0.1814 152.2906);
+  --chart-3: oklch(0.9136 0.1162 162.086);
+  --chart-4: oklch(0.6268 0 0);
+  --chart-5: oklch(0.683 0 0);
+
+  --sidebar: oklch(0.9667 0.0035 354.6916);
+  --sidebar-foreground: oklch(0.2128 0.038 0.4769);
+  --sidebar-primary: oklch(0.68 0.18 152);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-accent-foreground: oklch(0.2128 0.038 0.4769);
+  --sidebar-border: oklch(0.9272 0.007 354.8057);
+  --sidebar-ring: oklch(0.68 0.18 152);
+
+  --font-sans: Open Sans, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+
+  --shadow-x: 0px;
+  --shadow-y: 1px;
+  --shadow-blur: 4px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.05;
+  --shadow-color: #000000;
+  --shadow-2xs: 0px 1px 4px 0px hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0px 1px 4px 0px hsl(0 0% 0% / 0.03);
+  --shadow-sm:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05);
+  --shadow:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05);
+  --shadow-md:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 2px 4px -1px hsl(0 0% 0% / 0.05);
+  --shadow-lg:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xl:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 8px 10px -1px hsl(0 0% 0% / 0.05);
+  --shadow-2xl: 0px 1px 4px 0px hsl(0 0% 0% / 0.13);
+  --tracking-normal: 0.02em;
+  --spacing: 0.25rem;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 1px;
+  --letter-spacing: 0.02em;
+
+  /* Light Mode Liquid Glass Tokens (High-Contrast Emerald + Frost) */
+  --lq-text: rgba(12, 22, 17, 0.92);
+  --lq-text-dim: rgba(12, 22, 17, 0.62);
+  --lq-tint: rgba(255, 255, 255, 0.72);
+  --lq-tint-deep: rgba(255, 255, 255, 0.45);
+  --lq-rim-hi: rgba(255, 255, 255, 0.95);
+  --lq-rim-lo: rgba(16, 36, 26, 0.1);
+  --lq-shadow:
+    0 12px 32px rgba(10, 28, 18, 0.08), 0 2px 8px rgba(10, 28, 18, 0.05);
+  --lq-highlight: rgba(255, 255, 255, 0.85);
+  --lq-control: rgba(255, 255, 255, 0.8);
+  --lq-control-rim: rgba(16, 36, 26, 0.14);
+  --lq-accent: #10b981;
+  --lq-danger: #ef4444;
+  --lq-danger-text: #dc2626;
+  --lq-chip-bg: rgba(16, 36, 26, 0.06);
+  --lq-chip-border: rgba(16, 36, 26, 0.14);
+  --lq-chip-hover: rgba(16, 36, 26, 0.1);
+  --lq-divider: rgba(16, 36, 26, 0.1);
+  --lq-input-bg: rgba(255, 255, 255, 0.55);
+  --lq-input-border: rgba(16, 36, 26, 0.16);
+  --lq-scrim: rgba(12, 24, 18, 0.28);
+}
+
+.dark {
+  --background: oklch(0.13 0.008 155);
+  --foreground: oklch(0.95 0.005 155);
+  --card: oklch(0.18 0.01 155 / 0.65);
+  --card-foreground: oklch(0.95 0.005 155);
+  --popover: oklch(0.18 0.01 155 / 0.85);
+  --popover-foreground: oklch(0.95 0.005 155);
+  --primary: oklch(0.78 0.18 152);
+  --primary-foreground: oklch(0.14 0.02 155);
+  --secondary: oklch(0.5416 0.0774 326.5797);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.24 0.01 155 / 0.7);
+  --muted-foreground: oklch(0.7 0.01 155);
+  --accent: oklch(0.28 0.02 155 / 0.75);
+  --accent-foreground: oklch(0.95 0.005 155);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.78 0.18 152);
+
+  --chart-1: oklch(0.5416 0.0774 326.5797);
+  --chart-2: oklch(0.827 0.1814 152.2906);
+  --chart-3: oklch(0.9136 0.1162 162.086);
+  --chart-4: oklch(0.6268 0 0);
+  --chart-5: oklch(0.683 0 0);
+
+  --sidebar: oklch(0.1822 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.78 0.18 152);
+  --sidebar-primary-foreground: oklch(0.14 0.02 155);
+  --sidebar-accent: oklch(0.28 0.02 155);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(1 0 0 / 0.12);
+  --sidebar-ring: oklch(0.78 0.18 152);
+
+  --font-sans: Open Sans, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+
+  --shadow-x: 0px;
+  --shadow-y: 1px;
+  --shadow-blur: 4px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.05;
+  --shadow-color: #000000;
+  --shadow-2xs: 0px 1px 4px 0px hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0px 1px 4px 0px hsl(0 0% 0% / 0.03);
+  --shadow-sm:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05);
+  --shadow:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05);
+  --shadow-md:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 2px 4px -1px hsl(0 0% 0% / 0.05);
+  --shadow-lg:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xl:
+    0px 1px 4px 0px hsl(0 0% 0% / 0.05), 0px 8px 10px -1px hsl(0 0% 0% / 0.05);
+  --shadow-2xl: 0px 1px 4px 0px hsl(0 0% 0% / 0.13);
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 1px;
+  --letter-spacing: 0.02em;
+  --spacing: 0.25rem;
+
+  /* Dark Mode Liquid Glass Tokens (Obsidian + Emerald Specular Rim) */
+  --lq-text: rgba(245, 250, 247, 0.94);
+  --lq-text-dim: rgba(210, 224, 216, 0.65);
+  --lq-tint: rgba(16, 22, 19, 0.68);
+  --lq-tint-deep: rgba(10, 14, 12, 0.45);
+  --lq-rim-hi: rgba(255, 255, 255, 0.24);
+  --lq-rim-lo: rgba(255, 255, 255, 0.08);
+  --lq-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --lq-highlight: rgba(255, 255, 255, 0.18);
+  --lq-control: rgba(255, 255, 255, 0.07);
+  --lq-control-rim: rgba(255, 255, 255, 0.16);
+  --lq-accent: #34d399;
+  --lq-danger: #ff4245;
+  --lq-danger-text: #ff6467;
+  --lq-scrim: rgba(0, 0, 6, 0.52);
+  --lq-chip-bg: rgba(255, 255, 255, 0.08);
+  --lq-chip-border: rgba(255, 255, 255, 0.16);
+  --lq-chip-hover: rgba(255, 255, 255, 0.14);
+  --lq-divider: rgba(255, 255, 255, 0.1);
+  --lq-input-bg: rgba(255, 255, 255, 0.06);
+  --lq-input-border: rgba(255, 255, 255, 0.14);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  /* Keep body transparent so LiquidBackground (-z-10) is always visible */
+  body {
+    @apply bg-transparent text-foreground antialiased;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* Reusable Theme-Adaptive Liquid Glass Utilities */
+/* Append inside @layer utilities in your global css */
+@layer utilities {
+  /* Primary glass surface — matches your NavBar dock look */
+  .glass-surface {
+    background: var(--lq-tint);
+    color: var(--lq-text);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--lq-control-rim);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.18),
+      inset 0 1px 0 var(--lq-highlight),
+      inset 0 -1px 0 var(--lq-rim-lo);
+  }
+
+  /* Lighter glass for inner card content areas */
+  .glass-card {
+    background: var(--lq-tint-deep);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--lq-rim-lo);
+    box-shadow:
+      0 4px 20px rgba(10, 28, 18, 0.08),
+      inset 0 1px 0 var(--lq-highlight);
+  }
+
+  /* Specular rim highlight — the Liqui "bezel" catch-light */
+  .glass-rim::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      var(--lq-rim-hi) 0%,
+      transparent 35%,
+      transparent 70%,
+      var(--lq-rim-lo) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass-chip {
+    background: var(--lq-chip-bg);
+    border: 1px solid var(--lq-chip-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .glass-chip:hover {
+    background: var(--lq-chip-hover);
+  }
+
+  .glass-divider {
+    background: var(--lq-divider);
+  }
+
+  .glass-input {
+    background: var(--lq-input-bg);
+    border: 1px solid var(--lq-input-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
