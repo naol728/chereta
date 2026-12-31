@@ -1392,6 +1392,30 @@ export const getAuctionSettlements = catchAsync(
     });
   },
 );
+// Money actually paid: the sum of pay_required on paid payment orders.
+// Read in pages because Supabase caps the rows returned by one request.
+const getTotalIncome = async () => {
+  const pageSize = 1000;
+  let total = 0;
+  let from = 0;
+
+  while (true) {
+    const { data, error } = await supabase
+      .from("payment_orders")
+      .select("pay_required")
+      .eq("status", "paid")
+      .order("id")
+      .range(from, from + pageSize - 1);
+
+    if (error) return { data: null, error };
+    if (!data?.length) break;
+
+    for (const order of data) total += Number(order.pay_required || 0);
+    from += data.length;
+  }
+
+  return { data: Math.round(total * 100) / 100, error: null };
+};
 
 export const getAdminOverview = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
@@ -1410,7 +1434,7 @@ export const getAdminOverview = catchAsync(
       paidPaymentsCount,
       winnersCount,
       settlementsCount,
-      revenueData,
+      totalIncome,
       recentUsers,
       recentAuctions,
       recentBids,
@@ -1469,8 +1493,8 @@ export const getAdminOverview = catchAsync(
         .from("auction_settlements")
         .select("*", { count: "exact", head: true }),
 
-      // Revenue across all auctions
-      supabase.from("auctions").select("total_revenue"),
+      // Total income from paid payment orders
+      getTotalIncome(),
 
       // Recent users
       supabase
@@ -1678,7 +1702,7 @@ export const getAdminOverview = catchAsync(
       paidPaymentsCount,
       winnersCount,
       settlementsCount,
-      revenueData,
+      totalIncome,
       recentUsers,
       recentAuctions,
       recentBids,
@@ -1692,12 +1716,6 @@ export const getAdminOverview = catchAsync(
     if (failedQuery?.error) {
       return next(new AppError(failedQuery.error.message, 500));
     }
-
-    // Calculate total revenue
-    const totalRevenue = (revenueData.data ?? []).reduce(
-      (total, auction) => total + Number(auction.total_revenue || 0),
-      0,
-    );
 
     // Response
     res.status(200).json({
@@ -1740,7 +1758,7 @@ export const getAdminOverview = catchAsync(
           },
 
           revenue: {
-            total: totalRevenue,
+            total: totalIncome.data ?? 0,
             currency: "ETB",
           },
         },
