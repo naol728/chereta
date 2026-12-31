@@ -17,8 +17,9 @@ import { cn } from '@/lib/utils';
  * wrapper) can't live inside a native `<button>`: its content model is phrasing
  * content, so the wrapper div would be invalid HTML. `nativeButton={false}` is
  * Base UI's supported escape — useButton then supplies `role="button"`,
- * `tabIndex`, and the Enter/Space handlers itself. The one thing it can't give
- * back is implicit form submission.
+ * `tabIndex`, and the Enter/Space handlers itself. It can't give back native
+ * form behaviour: `type="submit"` and `type="reset"` are handled on click, but
+ * pressing Enter in a text field does not treat this as the submit button.
  *
  * **`accent` and `danger`** are flat: a solid fill, a real `<button>`, nothing
  * stacked behind the label. This is the library's dividing line and it is
@@ -163,9 +164,35 @@ export function Button({
     );
   }
 
+  // The glass button is a <div>, so the browser never submits or resets a form
+  // for it. Do that by hand, after the caller's own onClick.
+  const handleClick: NonNullable<BaseButton.Props['onClick']> = (event) => {
+    // Watch for preventDefault() calls rather than reading `defaultPrevented`:
+    // Base UI has already set that on an Enter keypress.
+    let cancelled = false;
+    const preventDefault = event.preventDefault.bind(event);
+    event.preventDefault = () => {
+      cancelled = true;
+      preventDefault();
+    };
+
+    const element = event.currentTarget as HTMLElement;
+    props.onClick?.(event);
+
+    if (cancelled || (props.type !== 'submit' && props.type !== 'reset')) return;
+
+    const form = (
+      props.form ? document.getElementById(props.form) : element.closest('form')
+    ) as HTMLFormElement | null;
+
+    if (props.type === 'submit') form?.requestSubmit();
+    else form?.reset();
+  };
+
   return (
     <BaseButton
       {...props}
+      onClick={handleClick}
       style={style}
       nativeButton={false}
       className={cn(glassButtonVariants(), className)}
