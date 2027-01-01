@@ -37,6 +37,16 @@ import {
 import { LiquidBackground } from "@/components/LiquidBackground";
 
 // ============================================================
+// SHARED STYLES
+// ============================================================
+const SURFACE =
+    "border border-black/[0.07] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#0a0a0a] dark:shadow-none";
+const ICON_BUTTON =
+    "h-9 w-9 rounded-full border border-black/[0.08] bg-white/70 backdrop-blur-xl hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.04] dark:hover:bg-white/[0.08]";
+const PRIMARY_BUTTON =
+    "rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-xs font-bold text-emerald-700 backdrop-blur-md transition-all duration-300 shadow-[0_0_14px_rgba(16,185,129,0.30),inset_0_0_12px_rgba(16,185,129,0.12)] hover:bg-emerald-500/20 hover:shadow-[0_0_22px_rgba(16,185,129,0.50),inset_0_0_14px_rgba(16,185,129,0.20)] active:scale-[0.97] active:bg-emerald-500/25 dark:border-emerald-400/50 dark:bg-emerald-400/10 dark:text-emerald-300 dark:hover:bg-emerald-400/20";
+
+// ============================================================
 // HELPERS (unchanged)
 // ============================================================
 const formatDate = (date: string) => {
@@ -84,7 +94,7 @@ function CountdownTimer({ endsAt }: { endsAt: string }) {
 
     if (!timeLeft) {
         return (
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-destructive/30 bg-destructive/15 py-2 text-xs font-bold text-destructive backdrop-blur-md">
+            <div className="flex items-center justify-center gap-2 rounded-2xl border border-red-500/30 bg-red-500/10 py-3 text-xs font-bold text-red-600 dark:text-red-400">
                 <Clock className="h-4 w-4" />
                 {t("bidDetail.invalidEndDate")}
             </div>
@@ -93,7 +103,7 @@ function CountdownTimer({ endsAt }: { endsAt: string }) {
 
     if (timeLeft.total <= 0) {
         return (
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-destructive/30 bg-destructive/15 py-2.5 text-xs font-bold text-destructive backdrop-blur-md">
+            <div className="flex items-center justify-center gap-2 rounded-2xl border border-red-500/30 bg-red-500/10 py-3 text-xs font-bold text-red-600 dark:text-red-400">
                 <Clock className="h-4 w-4" />
                 {t("bidDetail.auctionEnded") || "Auction Ended"}
             </div>
@@ -101,12 +111,12 @@ function CountdownTimer({ endsAt }: { endsAt: string }) {
     }
 
     return (
-        <div className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/15 py-2.5 backdrop-blur-md">
+        <div className="flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 py-3.5 shadow-[0_0_18px_rgba(16,185,129,0.22),inset_0_0_14px_rgba(16,185,129,0.10)]">
             <Clock className="h-4 w-4 text-emerald-700 dark:text-emerald-300" />
             <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {t("bidDetail.endsIn")}
             </span>
-            <span className="text-sm font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300">
+            <span className="text-xl font-extrabold tabular-nums text-emerald-700 dark:text-emerald-300">
                 {timeLeft.days > 0 && `${timeLeft.days}d `}
                 {String(timeLeft.hours).padStart(2, "0")}:
                 {String(timeLeft.minutes).padStart(2, "0")}:
@@ -226,11 +236,11 @@ export default function Bid() {
                     dark/light backdrop even without MainLayout. */}
                 <LiquidBackground />
                 <div className="mx-auto max-w-lg space-y-4">
-                    <div className="glass-surface glass-rim h-8 w-32 animate-pulse rounded-2xl bg-muted/40" />
-                    <div className="glass-surface glass-rim aspect-square animate-pulse rounded-2xl bg-muted/40" />
+                    <div className="h-8 w-32 animate-pulse rounded-2xl bg-muted" />
+                    <div className="aspect-square animate-pulse rounded-2xl bg-muted" />
                     <div className="h-6 w-3/4 animate-pulse rounded bg-muted/40" />
-                    <div className="glass-surface glass-rim h-20 animate-pulse rounded-xl bg-muted/40" />
-                    <div className="glass-surface glass-rim h-12 animate-pulse rounded-xl bg-muted/40" />
+                    <div className="h-20 animate-pulse rounded-2xl bg-muted" />
+                    <div className="h-12 animate-pulse rounded-2xl bg-muted" />
                 </div>
             </div>
         );
@@ -242,7 +252,7 @@ export default function Bid() {
             <div className="relative isolate w-full px-4 py-12">
                 <LiquidBackground />
                 <div className="mx-auto flex max-w-sm flex-col items-center text-center">
-                    <div className="glass-surface glass-rim relative mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+                    <div className={`${SURFACE} mb-4 flex h-16 w-16 items-center justify-center rounded-full`}>
                         <AlertCircle className="h-8 w-8 text-destructive" />
                     </div>
                     <h2 className="text-xl font-bold">
@@ -265,7 +275,7 @@ export default function Bid() {
                     <div className="mt-6 flex w-full gap-2">
                         <Button
                             variant="ghost"
-                            className="glass-card flex-1 rounded-xl"
+                            className="flex-1 rounded-xl border border-black/[0.08] dark:border-white/[0.08]"
                             onClick={() => navigate(-1)}
                         >
                             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -273,7 +283,7 @@ export default function Bid() {
                         </Button>
                         {id && (
                             <Button
-                                className="flex-1 rounded-xl shadow-[0_4px_14px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.35)]"
+                                className={`flex-1 ${PRIMARY_BUTTON}`}
                                 onClick={() => refetch()}
                             >
                                 {t("bidDetail.tryAgain")}
@@ -297,12 +307,12 @@ export default function Bid() {
             <LiquidBackground />
 
             <div className="mx-auto max-w-lg">
-                {/* ── STICKY HEADER (floating glass lens) ── */}
-                <header className="glass-surface glass-rim sticky top-2 z-20 mx-4 flex items-center gap-3 rounded-2xl px-4 py-3 backdrop-blur-2xl saturate-150">
+                {/* ── STICKY HEADER ── */}
+                <header className="sticky top-2 z-20 mx-4 flex items-center gap-3 rounded-2xl border border-black/[0.07] bg-white/85 px-3 py-2.5 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-black/75">
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 shrink-0 rounded-full hover:bg-[var(--lq-chip-hover)]"
+                        className={`shrink-0 ${ICON_BUTTON}`}
                         onClick={() => navigate(-1)}
                     >
                         <ArrowLeft className="h-4 w-4" />
@@ -319,7 +329,7 @@ export default function Bid() {
                                 : t("bidDetail.lowestUniqueWins")}
                         </p>
                     </div>
-                    <Badge className="glass-chip rounded-full text-[10px] font-bold text-foreground hover:bg-[var(--lq-chip-hover)]">
+                    <Badge className="rounded-full border border-emerald-500/30 bg-emerald-500/10 text-[10px] font-bold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300">
                         {auction.currency}
                     </Badge>
                 </header>
@@ -327,7 +337,7 @@ export default function Bid() {
                 <main className="space-y-4 p-4">
                     {/* ── IMAGE GALLERY ── */}
                     <div className="space-y-3">
-                        <div className="glass-surface glass-rim relative aspect-square overflow-hidden rounded-2xl">
+                        <div className={`${SURFACE} relative aspect-square overflow-hidden rounded-3xl`}>
                             {currentImage ? (
                                 <img
                                     src={currentImage}
@@ -347,18 +357,18 @@ export default function Bid() {
                             )}
 
                             {/* Category badge — glass chip (flips) */}
-                            <Badge className="glass-chip absolute left-3 top-3 rounded-full text-[10px] font-semibold text-foreground shadow-sm hover:bg-[var(--lq-chip-hover)]">
+                            <Badge className="absolute left-3 top-3 rounded-full border-0 bg-black/70 text-[10px] font-semibold text-white backdrop-blur-md hover:bg-black/70">
                                 {item.category || t("bidDetail.general")}
                             </Badge>
 
                             {/* Live / Closed pill */}
                             {isAuctionEnded ? (
-                                <div className="glass-chip absolute right-3 top-3 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold text-foreground">
+                                <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md">
                                     <Lock className="h-3 w-3" />
                                     CLOSED
                                 </div>
                             ) : (
-                                <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-destructive/80 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg backdrop-blur-md">
+                                <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-1 text-[10px] font-bold uppercase text-white">
                                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
                                     {t("bidDetail.live")}
                                 </div>
@@ -373,8 +383,8 @@ export default function Bid() {
                                         key={`${image}-${index}`}
                                         onClick={() => setSelectedImage(index)}
                                         className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${selectedImage === index
-                                            ? "border-primary/70 shadow-[0_0_0_2px_rgba(16,185,129,0.25)]"
-                                            : "border-[var(--lq-chip-border)] opacity-70 hover:opacity-100"
+                                            ? "border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.55)]"
+                                            : "border-black/[0.08] opacity-60 hover:opacity-100 dark:border-white/[0.08]"
                                             }`}
                                     >
                                         <img
@@ -388,14 +398,14 @@ export default function Bid() {
                         )}
                     </div>
 
-                    {/* ── STAT GRID (3 glass cells) ── */}
+                    {/* ── STAT GRID  ── */}
                     <div className="grid grid-cols-3 gap-2">
-                        <div className="glass-surface glass-rim relative flex flex-col items-center justify-center rounded-xl p-2 text-center">
-                            <TrendingUp className="mb-1 h-4 w-4 text-primary" />
+                        <div className={`${SURFACE} flex flex-col items-center justify-center rounded-2xl px-2 py-3 text-center`}>
+                            <TrendingUp className="mb-1 h-4 w-4 text-emerald-500" />
                             <span className="text-[10px] text-muted-foreground">
                                 {t("bidDetail.startBid")}
                             </span>
-                            <span className="text-xs font-bold">
+                            <span className="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">
                                 {formatAmount(
                                     auction.starting_bid,
                                     auction.currency
@@ -403,7 +413,7 @@ export default function Bid() {
                             </span>
                         </div>
 
-                        <div className="glass-surface glass-rim relative flex flex-col items-center justify-center rounded-xl p-2 text-center">
+                        <div className={`${SURFACE} flex flex-col items-center justify-center rounded-2xl px-2 py-3 text-center`}>
                             <Users className="mb-1 h-4 w-4 text-blue-500 dark:text-blue-400" />
                             <span className="text-[10px] text-muted-foreground">
                                 {t("bidDetail.totalBids")}
@@ -413,7 +423,7 @@ export default function Bid() {
                             </span>
                         </div>
 
-                        <div className="glass-surface glass-rim relative flex flex-col items-center justify-center rounded-xl p-2 text-center">
+                        <div className={`${SURFACE} flex flex-col items-center justify-center rounded-2xl px-2 py-3 text-center`}>
                             <Clock className="mb-1 h-4 w-4 text-destructive" />
                             <span className="text-[10px] text-muted-foreground">
                                 {t("bidDetail.endsAt")}
@@ -430,7 +440,7 @@ export default function Bid() {
                     {/* ── PRODUCT DETAILS ── */}
                     <section className="space-y-2">
                         <div className="flex items-start justify-between gap-3">
-                            <h2 className="text-lg font-bold leading-tight">
+                            <h2 className="text-xl font-extrabold leading-tight tracking-tight">
                                 {item.title}
                             </h2>
                             <Badge
@@ -445,13 +455,12 @@ export default function Bid() {
                         </p>
                     </section>
 
-                    {/* Glass divider (flips) */}
-                    <div className="glass-divider h-px w-full" />
+                    <div className="h-px w-full bg-black/[0.07] dark:bg-white/[0.08]" />
 
                     {/* ── HOW IT WORKS ── */}
-                    <Card className="glass-card glass-rim relative rounded-2xl border-0 bg-transparent shadow-none">
+                    <Card className={`${SURFACE} rounded-2xl py-0 ring-0`}>
                         <CardContent className="flex items-start gap-3 p-3">
-                            <div className="glass-chip rounded-lg p-1.5 text-primary">
+                            <div className="rounded-xl bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">
                                 <Gavel className="h-4 w-4" />
                             </div>
                             <div>
@@ -467,9 +476,9 @@ export default function Bid() {
 
                     {/* ── ENDED / REDIRECTING / ACTIVE ── */}
                     {isAuctionEnded ? (
-                        <Card className="glass-surface glass-rim relative rounded-2xl border-0 bg-transparent shadow-none">
+                        <Card className={`${SURFACE} rounded-2xl ring-0`}>
                             <CardContent className="flex flex-col items-center justify-center py-8 text-center">
-                                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-destructive/30 bg-destructive/15 text-destructive backdrop-blur-md">
+                                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-red-500/30 bg-red-500/10 text-red-500">
                                     <Lock className="h-6 w-6" />
                                 </div>
                                 <h3 className="text-base font-bold text-foreground">
@@ -484,7 +493,7 @@ export default function Bid() {
                         </Card>
                     ) : checkingPayment || hasPendingOrder ? (
                         <div className="flex flex-col items-center justify-center space-y-3 py-10">
-                            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                            <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
                             <p className="text-center text-sm text-muted-foreground">
                                 {t("bidDetail.unfinishedBid")}
                                 <br />
@@ -501,7 +510,6 @@ export default function Bid() {
                                 </div>
 
                                 <div className="relative">
-                                    {/* Glass input (flips) */}
                                     <Input
                                         type="number"
                                         min="1"
@@ -514,7 +522,7 @@ export default function Bid() {
                                         onChange={(e) =>
                                             setBidAmount(e.target.value)
                                         }
-                                        className="glass-input h-12 rounded-xl pr-14 text-lg font-bold placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                                        className="h-14 rounded-2xl border-black/[0.08] bg-white pr-14 text-xl font-bold focus-visible:border-emerald-500 focus-visible:ring-emerald-500/30 focus-visible:shadow-[0_0_18px_rgba(16,185,129,0.30)] dark:border-white/[0.10] dark:bg-[#0a0a0a]"
                                     />
                                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground">
                                         {auction.currency}
@@ -528,8 +536,8 @@ export default function Bid() {
                                     </p>
                                 )}
 
-                                {/* Info note — glass chip (flips) */}
-                                <div className="glass-chip flex items-start gap-2 rounded-lg p-2.5">
+                                {/* Info note */}
+                                <div className="flex items-start gap-2 rounded-xl border border-black/[0.07] bg-black/[0.02] p-3 dark:border-white/[0.08] dark:bg-white/[0.03]">
                                     <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                                     <p className="text-[11px] leading-relaxed text-muted-foreground">
                                         {t("bidDetail.sameBidOnce")}
@@ -538,7 +546,7 @@ export default function Bid() {
                             </section>
 
                             {isValidAmount && (
-                                <Card className="glass-card glass-rim relative rounded-2xl border-0 bg-transparent shadow-none">
+                                <Card className={`${SURFACE} rounded-2xl py-0 ring-0`}>
                                     <CardContent className="space-y-2 p-3">
                                         <h3 className="text-sm font-semibold">
                                             {t("bidDetail.bidSummary")}
@@ -562,12 +570,12 @@ export default function Bid() {
                                                 )}
                                             </span>
                                         </div>
-                                        <div className="glass-divider my-1 h-px w-full" />
+                                        <div className="my-1 h-px w-full bg-black/[0.07] dark:bg-white/[0.08]" />
                                         <div className="flex justify-between">
                                             <span className="text-xs font-semibold">
                                                 {t("bidDetail.paymentAmount")}
                                             </span>
-                                            <span className="text-sm font-bold text-primary">
+                                            <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
                                                 {formatAmount(
                                                     auction.participation_fee ||
                                                     0,
@@ -582,17 +590,17 @@ export default function Bid() {
                     )}
 
                     <div className="flex items-center justify-center gap-1.5 pb-4 text-[10px] text-muted-foreground">
-                        <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
                         {t("bidDetail.securePayment")}
                     </div>
                 </main>
 
-                {/* ── STICKY SUBMIT (floating glass lens) ── */}
+                {/* ── STICKY SUBMIT ── */}
                 {!checkingPayment && !hasPendingOrder && !isAuctionEnded && (
                     <div className="fixed inset-x-0 bottom-0 z-30 p-3">
-                        <div className="glass-surface glass-rim relative mx-auto max-w-lg rounded-2xl p-3 backdrop-blur-2xl saturate-150">
+                        <div className="mx-auto max-w-lg rounded-2xl border border-black/[0.07] bg-white/85 p-3 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-black/80">
                             <Button
-                                className="h-11 w-full rounded-xl text-sm font-bold shadow-[0_4px_14px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] active:scale-[0.98]"
+                                className={`h-12 w-full text-sm ${PRIMARY_BUTTON} disabled:shadow-none`}
                                 disabled={
                                     !isValidAmount ||
                                     paymentMutation.isPending
